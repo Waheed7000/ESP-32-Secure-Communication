@@ -4,7 +4,7 @@
 // =========================
 // WiFi / Server Settings
 // =========================
-const char* ssid = "ESP32_AP";
+const char* ssid = "Learnova_ESP32_AP";
 const char* password = "12345678";
 
 const char* serverIP = "192.168.4.1";
@@ -343,13 +343,6 @@ void handleIncomingLine(String line) {
   Serial.print("[RAW FROM SERVER] ");
   Serial.println(line);
 
-  // -------- INFO --------
-  if (line.startsWith("INFO:")) {
-    Serial.print("[CLIENT] Info from server: ");
-    Serial.println(line.substring(5));
-    return;
-  }
-
   // -------- DH PUBLIC KEY --------
   if (line.startsWith("DH_PUB:")) {
     String valueStr = line.substring(7);
@@ -393,13 +386,6 @@ void handleIncomingLine(String line) {
       Serial.println("[CLIENT] Failed to decrypt incoming message.");
     }
 
-    return;
-  }
-
-  // -------- Error --------
-  if (line.startsWith("ERROR:")) {
-    Serial.print("[CLIENT] Server error: ");
-    Serial.println(line.substring(6));
     return;
   }
 

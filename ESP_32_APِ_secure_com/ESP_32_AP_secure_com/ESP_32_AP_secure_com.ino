@@ -4,7 +4,7 @@
 // =========================
 // WiFi / Server Settings
 // =========================
-const char* ssid = "ESP32_AP";
+const char* ssid = "Learnova2_ESP32_AP";
 const char* password = "12345678";
 
 WiFiServer server(3333);
